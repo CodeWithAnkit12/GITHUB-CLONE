@@ -1,0 +1,3 @@
+[build]
+  publish = "dist/github-profile-ui/browser"
+  command = "ng build"

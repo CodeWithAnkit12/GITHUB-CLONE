@@ -1,0 +1,56 @@
+<section class="contribution-section">
+
+  <!-- HEADER -->
+  <div class="contribution-header">
+    <h3>Contribution Activity</h3>
+    <button class="year-btn">{{ year }}</button>
+  </div>
+
+  <!-- SUMMARY -->
+  <p class="summary">
+    <strong>{{ totalContributions }}</strong> contributions in the last year
+  </p>
+
+  <!-- GRAPH -->
+  <div class="graph-wrapper">
+    <div #chart class="chart-container"></div>
+  </div>
+
+  <!-- ACTIVITY OVERVIEW -->
+  <div class="activity-overview">
+    <div class="overview-left">
+      <h4>Activity overview</h4>
+      <p>
+        Contributed to
+        <a href="#">UptimeAI/uptime_webapp</a>,
+        <a href="#">uptime_server</a>,
+        <a href="#">uptime_ml</a>
+        and 13 other repositories
+      </p>
+    </div>
+
+    <div class="overview-right">
+      <div class="metric">
+        <span>83%</span>
+        <small>Commits</small>
+      </div>
+      <div class="metric">
+        <span>17%</span>
+        <small>Pull requests</small>
+      </div>
+    </div>
+  </div>
+
+  <!-- ACTIVITY LIST -->
+  <div class="activity-list">
+    <div class="activity-item">
+      <strong>Created 56 commits</strong> in 11 repositories
+    </div>
+    <div class="activity-item">
+      <strong>Opened 29 pull requests</strong> in 5 repositories
+    </div>
+  </div>
+
+  <button class="show-more">Show more activity</button>
+
+</section>

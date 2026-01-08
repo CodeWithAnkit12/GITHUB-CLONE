@@ -1,0 +1,60 @@
+<div class="sidebar-card" *ngIf="loading">
+  Loading profile...
+</div>
+
+<div class="sidebar-card" *ngIf="!loading && user">
+
+  <!-- Avatar -->
+  <img class="avatar" [src]="user.avatar_url" alt="Profile avatar" />
+
+  <!-- Name -->
+  <h2 class="name">{{ user.name }}</h2>
+  <p class="username">@{{ user.login }}</p>
+
+  <!-- Bio -->
+  <p class="bio">{{ user.bio }}</p>
+
+  <!-- Edit profile -->
+  <button class="edit-btn">Edit profile</button>
+
+  <!-- Followers -->
+  <div class="followers">
+    <strong>{{ user.followers }}</strong> followers ·
+    <strong>{{ user.following }}</strong> following
+  </div>
+
+  <!-- Info -->
+  <ul class="info">
+    <li *ngIf="user.company">🏢 {{ user.company }}</li>
+    <li *ngIf="user.location">📍 {{ user.location }}</li>
+    <li *ngIf="user.email">✉️ {{ user.email }}</li>
+    <li *ngIf="user.blog">
+      🔗 <a [href]="user.blog" target="_blank">{{ user.blog }}</a>
+    </li>
+  </ul>
+
+  <!-- Achievements -->
+  <div class="section">
+    <h4>Achievements</h4>
+    <div class="achievements">
+      <img src="https://github.githubassets.com/images/modules/profile/achievements/yolo-default.png" />
+      <img src="https://github.githubassets.com/images/modules/profile/achievements/arctic-code-vault-contributor-default.png" />
+      <div class="achievement-badge">
+        <img src="https://github.githubassets.com/images/modules/profile/achievements/pull-shark-default.png" />
+        <span>x4</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Organizations -->
+  <div class="section" *ngIf="orgs.length>0">
+    <h4>Organizations</h4>
+    <div class="orgs">
+      <img
+        *ngFor="let org of orgs"
+        [src]="org.avatar_url"
+        [title]="org.login"
+      />
+    </div>
+  </div>
+</div>

@@ -1,0 +1,22 @@
+<div class="repo-card">
+  <div class="header">
+    <a class="name" href="{{ repo.html_url }}" target="_blank">
+      {{ repo.name }}
+    </a>
+    <span class="badge">Public</span>
+  </div>
+
+  <p class="description">
+    {{ repo.description || 'No description provided' }}
+  </p>
+
+  <div class="footer">
+    <span class="language" *ngIf="repo.language">
+      <span class="dot"></span>{{ repo.language }}
+    </span>
+
+    <span class="stars">
+      ⭐ {{ repo.stargazers_count }}
+    </span>
+  </div>
+</div>

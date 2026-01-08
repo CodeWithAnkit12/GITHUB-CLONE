@@ -1,0 +1,99 @@
+/* ===== TOP HEADER ===== */
+.github-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 16px;
+  border-bottom: 1px solid #d0d7de;
+  background: #f6f8fa;
+}
+
+.left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo {
+  width: 32px;
+  height: 32px;
+}
+
+.username {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.center input {
+  width: 300px;
+  padding: 6px 10px;
+  border: 1px solid #d0d7de;
+  border-radius: 6px;
+}
+
+.right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.right button {
+  background: none;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+}
+
+/* ===== PROFILE TABS ===== */
+.profile-tabs {
+  border-bottom: 1px solid #d0d7de;
+  background: #ffffff;
+}
+
+.profile-tabs ul {
+  display: flex;
+  gap: 24px;
+  padding: 0 24px;
+  margin: 0;
+  list-style: none;
+}
+
+.profile-tabs li {
+  padding: 14px 0;
+  font-size: 14px;
+  color: #57606a;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  position: relative;
+}
+
+.profile-tabs li.active {
+  color: #24292f;
+  font-weight: 600;
+}
+
+.profile-tabs li.active::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: #fd8c73;
+}
+
+.count {
+  background: #eaeef2;
+  border-radius: 20px;
+  padding: 2px 6px;
+  font-size: 12px;
+  color: #24292f;
+}

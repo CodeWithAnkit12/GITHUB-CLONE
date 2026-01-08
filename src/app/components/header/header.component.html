@@ -1,0 +1,38 @@
+<!-- ===== TOP GITHUB HEADER (ROW 1) ===== -->
+<header class="github-header">
+  <div class="left">
+    <img
+      src="https://github.githubassets.com/images/modules/logos_page/GitHub-Mark.png"
+      class="logo"
+      alt="GitHub"
+    />
+    <span class="username">{{ user?.login || 'shreeramk' }}</span>
+  </div>
+
+  <div class="center">
+    <input type="text" placeholder="Type / to search" />
+  </div>
+
+  <div class="right">
+    <button>+</button>
+    <button>🔔</button>
+    <img
+      class="avatar"
+      [src]="user?.avatar_url || 'https://avatars.githubusercontent.com/u/5489153?v=4'"
+      alt="avatar"
+    />
+  </div>
+</header>
+
+<!-- ===== PROFILE NAV BAR (ROW 2) ===== -->
+<nav class="profile-tabs">
+  <ul>
+    <li 
+      *ngFor="let tab of tabs"
+      [class.active]="activeTab === tab.name"
+      (click)="setActive(tab.name)">
+      <span>{{ tab.icon }}</span> {{ tab.name }}
+      <span class="count" *ngIf="tab.count">{{ tab.count }}</span>
+    </li>
+  </ul>
+</nav>

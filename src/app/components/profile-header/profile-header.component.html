@@ -1,0 +1,17 @@
+<div *ngIf="loading">Loading profile...</div>
+
+<div *ngIf="!loading && user" class="sidebar">
+  <img [src]="user.avatar_url" class="avatar" />
+
+  <h2>{{ user.name }}</h2>
+  <p class="username">@{{ user.login }}</p>
+
+  <p class="bio">{{ user.bio }}</p>
+
+  <button class="edit-btn">Edit profile</button>
+
+  <p class="follow">
+    <strong>{{ user.followers }}</strong> followers ·
+    <strong>{{ user.following }}</strong> following
+  </p>
+</div>

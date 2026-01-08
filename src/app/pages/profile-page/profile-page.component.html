@@ -1,0 +1,80 @@
+<app-header [user]="user" (tabChange)="onTabChange($event)"></app-header>
+
+<div class="container">
+  <div class="layout">
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar">
+      <app-sidebar
+        *ngIf="!loadingUser && user"
+        [user]="user"
+        [loading]="false">
+      </app-sidebar>
+
+      <p *ngIf="loadingUser">Loading profile...</p>
+    </aside>
+
+    <!-- RIGHT CONTENT -->
+    <main class="content">
+      
+      <!-- OVERVIEW TAB -->
+      <div *ngIf="activeTab === 'overview'">
+        <!-- POPULAR REPOSITORIES -->
+        <section class="popular">
+          <div class="popular-header">
+            <h2>Popular repositories</h2>
+            <a class="customize-link" href="#">Customize your pins</a>
+          </div>
+
+          <!-- Loader -->
+          <p *ngIf="loadingRepos">Loading repositories...</p>
+
+          <!-- Repo grid -->
+          <div class="repo-grid" *ngIf="!loadingRepos">
+            <app-repo-card
+              *ngFor="let repo of popularRepos"
+              [repo]="repo">
+            </app-repo-card>
+          </div>
+        </section>
+
+        <!-- CONTRIBUTIONS -->
+        <app-contribution-graph [username]="user?.login"></app-contribution-graph>
+      </div>
+
+      <!-- REPOSITORIES TAB -->
+      <div *ngIf="activeTab === 'repositories'" class="tab-content">
+        <div class="empty-state">
+          <h2>📦 Repositories</h2>
+          <p>Repository list will be displayed here</p>
+        </div>
+      </div>
+
+      <!-- PROJECTS TAB -->
+      <div *ngIf="activeTab === 'projects'" class="tab-content">
+        <div class="empty-state">
+          <h2>📊 Projects</h2>
+          <p>Projects will be displayed here</p>
+        </div>
+      </div>
+
+      <!-- PACKAGES TAB -->
+      <div *ngIf="activeTab === 'packages'" class="tab-content">
+        <div class="empty-state">
+          <h2>🎁 Packages</h2>
+          <p>Packages will be displayed here</p>
+        </div>
+      </div>
+
+      <!-- STARS TAB -->
+      <div *ngIf="activeTab === 'stars'" class="tab-content">
+        <div class="empty-state">
+          <h2>⭐ Stars</h2>
+          <p>Starred repositories will be displayed here</p>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<app-footer></app-footer>
